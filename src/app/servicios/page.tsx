@@ -172,8 +172,9 @@ import {
     title: string;
     description: string;
     items: {
-      //icon: React.ElementType;
+      icon?: React.ElementType;
       title: string;
+      image?: string;
     }[];
   }) {
     return (
@@ -183,56 +184,27 @@ import {
         <p className="mt-4 text-slate-300 leading-relaxed">{description}</p>
   
         <div className="mt-8 grid sm:grid-cols-2 gap-4">
-          {items.map((item) => {
-            //const Icon = item.icon;
-  
+        {items.map((item) => {
+            const Icon = item.icon;
+
             return (
-                <div
-                key={item.title}
-                className="
-                  group
-                  overflow-hidden
-                  rounded-3xl
-                  border
-                  border-white/10
-                  bg-black/20
-                  hover:bg-[#0d4fb8]/25
-                  hover:border-blue-300/30
-                  transition-all
-                  duration-500
-                  shadow-[0_0_20px_rgba(37,99,235,0.08)]
-                  hover:shadow-[0_0_35px_rgba(37,99,235,0.22)]
-                "
-              >
+              <div key={item.title}>
                 {item.image && (
                   <div className="h-52 w-full overflow-hidden">
                     <img
                       src={item.image}
                       alt={item.title}
-                      className="
-                        h-full
-                        w-full
-                        object-cover
-                        opacity-90
-                        group-hover:opacity-100
-                        group-hover:scale-110
-                        transition-all
-                        duration-700
-                      "
+                      className="h-full w-full object-cover"
                     />
                   </div>
                 )}
+
+                {Icon && <Icon className="h-6 w-6 text-white" />}
               
-                <div className="p-5">
-                  
-              
-                  <h3 className="mt-4 text-lg font-bold text-white leading-snug">
-                    {item.title}
-                  </h3>
-                </div>
+                <h3>{item.title}</h3>
               </div>
             );
-          })}
+            })}
         </div>
       </div>
     );
