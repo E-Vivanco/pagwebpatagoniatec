@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ElementType } from "react";
-import { supabase } from "@/lib/supabaseClient";
+import { supabase } from "@/lib/SupabaseClient";
 import {
   ArrowLeft,
   Building2,
@@ -14,6 +14,8 @@ import {
   Mail,
   Phone,
 } from "lucide-react";
+
+import Link from "next/link";
 
 const seguridadOpciones = [
   "Cámaras CCTV",
@@ -129,13 +131,13 @@ export default function CotizarPage() {
       <section className="relative z-10 px-6 lg:px-16 py-20">
         <div className="max-w-7xl mx-auto">
           <div className="mb-10">
-            <a
+            <Link
               href="/"
               className="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 px-5 py-3 text-white font-semibold backdrop-blur-xl transition-all duration-300 hover:scale-105"
             >
               <ArrowLeft className="h-5 w-5" />
               Volver al inicio
-            </a>
+            </Link>
           </div>
 
           <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-14 items-start">
