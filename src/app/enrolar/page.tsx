@@ -104,14 +104,14 @@ import Link from "next/link";
   
                 <div className="mt-8 flex flex-wrap gap-4">
                   <a
-                    href="#"
+                    href="/cotizar"
                     className="rounded-xl bg-[#d62828] hover:bg-[#ef4444] px-7 py-4 font-semibold transition-all duration-300 shadow-[0_0_25px_rgba(220,38,38,0.35)]"
                   >
                     Iniciar registro
                   </a>
   
                   <a
-                    href="#"
+                    href="/contacto"
                     className="rounded-xl border border-white/10 bg-white/10 hover:bg-white/20 px-7 py-4 font-semibold transition-all duration-300"
                   >
                     Ver panel admin
@@ -278,14 +278,14 @@ import Link from "next/link";
   
               <div className="mt-10 flex flex-wrap gap-4">
                 <a
-                  href="#"
+                  href="/cotizar"
                   className="rounded-xl bg-[#d62828] hover:bg-[#ef4444] px-8 py-4 font-semibold transition-all duration-300"
                 >
                   Solicitar demostración
                 </a>
   
                 <a
-                  href="#"
+                  href="/contacto"
                   className="rounded-xl border border-white/10 bg-white/10 hover:bg-white/20 px-8 py-4 font-semibold transition-all duration-300"
                 >
                   Contactar ejecutivo

@@ -116,7 +116,7 @@ export default function PartimePage() {
 
     <div className="mt-8 flex flex-wrap gap-4">
       <a
-        href="#"
+        href="/cotizar"
         className="
           rounded-xl
           bg-[#d62828]
@@ -133,7 +133,7 @@ export default function PartimePage() {
       </a>
 
       <a
-        href="#"
+        href="/contacto"
         className="
           rounded-xl
           border
@@ -304,14 +304,14 @@ export default function PartimePage() {
 
             <div className="mt-10 flex flex-wrap gap-4">
               <a
-                href="#"
+                href="/cotizar"
                 className="rounded-xl bg-[#d62828] hover:bg-[#ef4444] px-8 py-4 font-semibold transition-all duration-300"
               >
                 Solicitar demostración
               </a>
 
               <a
-                href="#"
+                href="/contacto"
                 className="rounded-xl border border-white/10 bg-white/10 hover:bg-white/20 px-8 py-4 font-semibold transition-all duration-300"
               >
                 Contactar ejecutivo
