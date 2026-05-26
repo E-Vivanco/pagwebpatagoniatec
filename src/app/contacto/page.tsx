@@ -13,7 +13,7 @@ import {
 import Link  from "next/link";
 
 import { useState, type ElementType } from "react";
-import { supabase } from "../../lib/supabaseClient";
+import { supabase } from "../../lib/SupabaseClient";
 
   export default function ContactoPage() {
     const [loading, setLoading] = useState(false);

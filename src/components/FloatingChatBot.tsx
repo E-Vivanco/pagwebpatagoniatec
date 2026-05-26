@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Bot, X, Send, MessageCircle } from "lucide-react";
-import { supabase } from "../lib/supabaseClient";
+import { supabase } from "../lib/SupabaseClient";
 
 export default function FloatingChatBot() {
   const [open, setOpen] = useState(false);
