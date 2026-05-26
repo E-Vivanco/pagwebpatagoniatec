@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ElementType } from "react";
-import { supabase } from "@/lib/SupabaseClient";
+import { supabase } from "@/lib/supabaseClient";
 import {
   ArrowLeft,
   Building2,

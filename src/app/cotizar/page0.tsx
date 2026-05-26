@@ -13,7 +13,7 @@ import {
   Phone,
 } from "lucide-react";
 import Link from "next/link";
-import { supabase } from "@/lib/SupabaseClient";
+import { supabase } from "@/lib/supabaseClient";
 import { useState } from "react";
 
 export default function CotizarPage() {
