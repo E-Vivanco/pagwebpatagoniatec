@@ -64,9 +64,23 @@ import {
   
             <div className="grid lg:grid-cols-2 gap-16 items-center">
               <div>
-                <p className="text-blue-200 font-semibold tracking-[0.25em] uppercase">
-                  Nosotros
-                </p>
+              <div className="flex items-center gap-4">
+                <img
+                  src="/logo2.png"
+                  alt="Grupo Patagonia"
+                  className="h-14 w-14 object-contain opacity-90"
+                />
+
+                 <div className="flex flex-col">
+                   <p className="text-blue-200 font-semibold tracking-[0.25em] uppercase text-sm">
+                     Nosotros
+                   </p>
+
+                   <h3 className="text-white font-black text-lg leading-none">
+                     Grupo Patagonia
+                   </h3>
+                 </div>
+              </div>
   
                 <h1 className="mt-5 text-4xl md:text-6xl font-black tracking-tight leading-tight">
                   Una organización preparada para operar seguridad moderna
@@ -160,6 +174,54 @@ import {
             </div>
           </div>
         </section>
+        <footer className="relative border-t border-white/10 bg-[#05070d]">
+          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 py-10 text-center md:flex-row md:text-left">
+
+            <div className="flex items-center gap-4">
+              <img
+                src="/logo2.png"
+                alt="Grupo Patagonia"
+                className="h-14 w-14 object-contain opacity-90"
+              />
+
+              <div>
+                <h3 className="text-lg font-black text-white">
+                  Grupo Patagonia
+                </h3>
+
+                <p className="text-sm text-slate-400">
+                  Soluciones integrales en seguridad física y electrónica.
+                </p>
+              </div>
+            </div>
+
+            <div className="text-sm text-slate-400">
+              © 2026 Grupo Patagonia. Todos los derechos reservados.
+              <br />
+              Plataforma desarrollada por Grupo Patagonia.
+            </div>
+
+            <div className="flex items-center gap-3">
+              <a
+                href="/contacto"
+                className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10"
+              >
+                Contacto
+              </a>
+
+              <a
+                href="/cotizar"
+                className="rounded-xl bg-[#d62828] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#ef4444]"
+              >
+                Cotizar
+              </a>
+            </div>
+          </div>
+
+          <div className="border-t border-white/5 py-4 text-center text-xs text-slate-500">
+            Seguridad Inteligente · Tecnología · Monitoreo · Operaciones 24/7
+          </div>
+          </footer>
       </main>
     );
   }

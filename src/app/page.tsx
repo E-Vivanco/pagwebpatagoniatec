@@ -354,6 +354,55 @@ export default function HomePage() {
         </div>
       </section>
       <FloatingChatBot />
+      
+      <footer className="relative border-t border-white/10 bg-[#05070d]">
+          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 py-10 text-center md:flex-row md:text-left">
+
+            <div className="flex items-center gap-4">
+              <img
+                src="/logo2.png"
+                alt="Grupo Patagonia"
+                className="h-14 w-14 object-contain opacity-90"
+              />
+
+              <div>
+                <h3 className="text-lg font-black text-white">
+                  Grupo Patagonia
+                </h3>
+
+                <p className="text-sm text-slate-400">
+                  Soluciones integrales en seguridad física y electrónica.
+                </p>
+              </div>
+            </div>
+
+            <div className="text-sm text-slate-400">
+              © 2026 Grupo Patagonia. Todos los derechos reservados.
+              <br />
+              Plataforma desarrollada por Grupo Patagonia.
+            </div>
+
+            <div className="flex items-center gap-3">
+              <a
+                href="/contacto"
+                className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10"
+              >
+                Contacto
+              </a>
+
+              <a
+                href="/cotizar"
+                className="rounded-xl bg-[#d62828] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#ef4444]"
+              >
+                Cotizar
+              </a>
+            </div>
+          </div>
+
+          <div className="border-t border-white/5 py-4 text-center text-xs text-slate-500">
+            Seguridad Inteligente · Tecnología · Monitoreo · Operaciones 24/7
+          </div>
+          </footer>
     </main>
   );
 }
