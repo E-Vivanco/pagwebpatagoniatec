@@ -9,11 +9,14 @@ import {
   RadioTower,
   Building2,
   ArrowRight,
+  Users, Clock, Award
 } from "lucide-react";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import FloatingChatBot from "@/components/FloatingChatBot";
 import Link from "next/link";
+//import { ArrowRight, Shield, Camera, Users, Clock, Award } from 'lucide-react';
+
 
 const heroImages = [
   "/hero/imagen_0.jpg",
@@ -101,8 +104,8 @@ export default function HomePage() {
   <div className="flex items-center gap-2 md:gap-4 shrink-0">
     <img
       src="/logo2.png"
-      alt="Logo"
-      className="h-20 w-20 md:h-28 md:w-28 object-contain brightness-110 contrast-125 drop-shadow-[0_0_5px_rgba(255,255,255,0.25)]"
+      alt="Grupo Patagonia"
+      className="h-45 w-45 md:h-30 md:w-30 object-contain brightness-110 contrast-125 drop-shadow-[0_0_5px_rgba(255,255,255,0.25)]"
     />
   </div>
 
@@ -121,22 +124,22 @@ export default function HomePage() {
         key={item.label}
         className="bg-[#0d4fb8] hover:bg-[#1b5fd1] text-white rounded-xl px-5 py-2.5 font-semibold tracking-wide transition-all duration-300 shadow-[0_0_20px_rgba(37,99,235,0.35)] hover:shadow-[0_0_30px_rgba(37,99,235,0.55)] hover:scale-105 border border-white/10 backdrop-blur-xl"
       >
-        <a
+        <Link
           href={item.href}
           className="hover:text-white transition"
         >
           {item.label}
-        </a>
+        </Link>
       </button>
     ))}
 
     <button className="bg-[#d62828] hover:bg-[#ef4444] text-white rounded-xl px-6 py-2.5 font-semibold tracking-wide transition-all duration-300 shadow-[0_0_20px_rgba(220,38,38,0.35)] hover:shadow-[0_0_35px_rgba(239,68,68,0.55)] hover:scale-105 border border-red-300/20 backdrop-blur-xl">
-      <a
+      <Link
         href="/cotizar"
         className="flex items-center gap-2"
       >
         Cotizar
-      </a>
+      </Link>
     </button>
   </div>
 
@@ -165,50 +168,76 @@ export default function HomePage() {
           { label: "Partime", href: "/partime" },
           { label: "Enrolar", href: "/enrolar" },
         ].map((item) => (
-          <a
+          <Link
             key={item.label}
             href={item.href}
             onClick={() => setMenuOpen(false)}
             className="rounded-xl bg-[#0d4fb8] px-5 py-3 font-semibold hover:bg-[#1b5fd1] transition"
           >
             {item.label}
-          </a>
+          </Link>
         ))}
 
-        <a
+        <Link
           href="/cotizar"
           onClick={() => setMenuOpen(false)}
           className="mt-2 rounded-xl bg-[#d62828] px-5 py-3 font-semibold text-white hover:bg-[#ef4444] transition"
         >
           Cotizar
-        </a>
+        </Link>
       </div>
     </div>
   )}
 </nav>
           {/* HERO CONTENT */}
-          <div className="grid lg:grid-cols-2 gap-10 items-center pt-80 lg:pt-100">
+          <div className="grid lg:grid-cols-2 gap-10 items-center pt-40 lg:pt-60">
             {/* LEFT */}
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-200 mb-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-200 mb-6">
                 <Bot className="h-4 w-4" />
-                Protección inteligente 24/7 
+                Protección inteligente  
               </div>
-              <h1 className="text-4xl md:text-6xl font-black tracking-tight leading-[.85]">
-                Seguridad privada inteligente para empresas
-              </h1>
+            <h1 className="text-6xl md:text-7xl font-bold leading-[1.05] mb-6 tracking-tight">
+              Seguridad Privada Inteligente que<br />
+              <span className="text-[#5B8CFF]">protege tu paz</span>
+            </h1>
 
-              <p className="mt-6 text-lg md:text-xl text-slate-200 max-w-xl drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
-                Guardias, monitoreo, cámaras, control de acceso y portal cliente
-                en una sola plataforma operativa.
-              </p>
+            <p className="text-2xl text-gray-300 mb-10 max-w-2xl">
+              Más de 20 años protegiendo empresas en Chile con guardias profesionales, 
+              tecnología de vanguardia y monitoreo 24/7.
+            </p>
+
+            {/* Trust Bar */}
+            <div className="flex flex-wrap gap-x-10 gap-y-6 mb-12 text-sm">
+              <div className="flex items-center gap-3">
+                <Award className="text-[#5B8CFF]" />
+                <div>
+                  <div className="font-semibold">20+ Años</div>
+                  <div className="text-gray-400">de experiencia</div>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <Users className="text-[#5B8CFF]" />
+                <div>
+                  <div className="font-semibold">16+ Clientes</div>
+                  <div className="text-gray-400">en todo Chile</div>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <Clock className="text-[#5B8CFF]" />
+                <div>
+                  <div className="font-semibold">Respuestas</div>
+                  <div className="text-gray-400"> Ráppidas</div>
+                </div>
+              </div>
+            </div>
 
               <div className="mt-8 flex flex-col sm:flex-row gap-4">
                 <Link 
                 href="/cotizar"
                 className="rounded-2xl bg-[#d62828] px-8 py-4 font-semibold text-white hover:bg-[#ef4444] transition flex items-center justify-center"
                 >
-                  Solicitar cotización
+                  Cotizar Ahora
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
 
@@ -242,9 +271,9 @@ export default function HomePage() {
                   <div className="bg-white/5 border border-white/10 rounded-2xl p-5">
                     <Camera className="h-8 w-8 mb-4 text-blue-300" />
 
-                    <p className="text-3xl font-black">128</p>
+                    <p className="text-3xl font-black"></p>
 
-                    <p className="text-sm text-slate-300">
+                    <p className="text-3x1 text-slate-300">
                       Cámaras monitoreadas
                     </p>
                   </div>
@@ -302,13 +331,13 @@ export default function HomePage() {
               </div>
 
               {/* WHATSAPP */}
-              <a
+              <Link
                 href="https://wa.me/56998425356"
                 target="_blank"
                 className="absolute -bottom-10 right-6 h-20 w-20 rounded-3xl bg-green-500 flex items-center justify-center shadow-2xl shadow-green-950/50 hover:scale-105 transition"
               >
                 <MessageCircle className="h-11 w-11 text-white" />
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -383,19 +412,19 @@ export default function HomePage() {
             </div>
 
             <div className="flex items-center gap-3">
-              <a
+              <Link
                 href="/contacto"
                 className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10"
               >
                 Contacto
-              </a>
+              </Link>
 
-              <a
+              <Link
                 href="/cotizar"
                 className="rounded-xl bg-[#d62828] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#ef4444]"
               >
                 Cotizar
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -407,103 +436,3 @@ export default function HomePage() {
   );
 }
 
-//function FloatingAgents() {
-//  const whatsappNumber = "minumero-whatsapp"; // Reemplaza con tu número de WhatsApp en formato internacional sin signos ni espacios
-//
-//  return (
-//    <>
-//      {/* AGENTE IA */}
-//      <button
-//        type="button"
-//        className="
-//          fixed
-//          left-5
-//          bottom-5
-//          z-50
-//          hidden
-//          md:flex
-//          items-center
-//          gap-3
-//          rounded-2xl
-//          border
-//          border-blue-300/20
-//          bg-black/70
-//          px-4
-//          py-3
-//          text-left
-//          text-white
-//          backdrop-blur-xl
-//          shadow-[0_0_30px_rgba(37,99,235,0.35)]
-//          hover:scale-105
-//          transition-all
-//          duration-300
-//        "
-//      >
-//        <div className="relative h-12 w-12 rounded-xl bg-[#0d4fb8] flex items-center justify-center pulse-glow">
-//          <Bot className="h-7 w-7 text-white" />
-//
-//          <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full bg-green-400 border border-white" />
-//        </div>
-//
-//        <div>
-//          <p className="text-sm font-bold">Agente IA</p>
-//          <p className="text-xs text-slate-300">
-//            ¿Necesitas apoyo en seguridad?
-//          </p>
-//        </div>
-//      </button>
-//
-//      {/* AGENTE IA MOBILE */}
-//      <button
-//        type="button"
-//        className="
-//          fixed
-//          left-4
-//          bottom-5
-//          z-50
-//          md:hidden
-//          h-14
-//          w-14
-//          rounded-2xl
-//          bg-[#0d4fb8]
-//          flex
-//          items-center
-//          justify-center
-//          shadow-[0_0_30px_rgba(37,99,235,0.55)]
-//          pulse-glow
-//        "
-//      >
-//        <Bot className="h-7 w-7 text-white" />
-//      </button>
-//
-//      {/* WHATSAPP */}
-//      <a
-//        href={`https://wa.me/${whatsappNumber}`}
-//        target="_blank"
-//        rel="noopener noreferrer"
-//        className="
-//          fixed
-//          right-5
-//          bottom-5
-//          z-50
-//          h-16
-//          w-16
-//          rounded-2xl
-//          bg-[#00c853]
-//          flex
-//          items-center
-//          justify-center
-//          shadow-[0_0_35px_rgba(0,200,83,0.55)]
-//          hover:scale-110
-//          transition-all
-//          duration-300
-//          floating
-//        "
-//      >
-//        <MessageCircle className="h-9 w-9 text-white" />
-//
-//        <span className="absolute -top-2 -right-2 h-5 w-5 rounded-full bg-green-300 border-2 border-white" />
-//      </a>
-//    </>
-//  );
-//}

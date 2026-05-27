@@ -92,7 +92,7 @@ import Link from "next/link";
                 <img
                   src="/logo2.png"
                   alt="Grupo Patagonia"
-                  className="h-14 w-14 object-contain opacity-90"
+                  className="h-35 w-35 object-contain opacity-90"
                 />
 
                  <div className="flex flex-col">
@@ -117,19 +117,19 @@ import Link from "next/link";
                 </p>
   
                 <div className="mt-8 flex flex-wrap gap-4">
-                  <a
+                  <Link
                     href="/cotizar"
                     className="rounded-xl bg-[#d62828] hover:bg-[#ef4444] px-7 py-4 font-semibold transition-all duration-300 shadow-[0_0_25px_rgba(220,38,38,0.35)]"
                   >
                     Iniciar registro
-                  </a>
+                  </Link>
   
-                  <a
+                  <Link
                     href="/contacto"
                     className="rounded-xl border border-white/10 bg-white/10 hover:bg-white/20 px-7 py-4 font-semibold transition-all duration-300"
                   >
                     Ver panel admin
-                  </a>
+                  </Link>
                 </div>
   
                 <div className="mt-10 grid sm:grid-cols-3 gap-4">
@@ -291,19 +291,19 @@ import Link from "next/link";
               </p>
   
               <div className="mt-10 flex flex-wrap gap-4">
-                <a
+                <Link
                   href="/cotizar"
                   className="rounded-xl bg-[#d62828] hover:bg-[#ef4444] px-8 py-4 font-semibold transition-all duration-300"
                 >
                   Solicitar demostración
-                </a>
+                </Link>
   
-                <a
+                <Link
                   href="/contacto"
                   className="rounded-xl border border-white/10 bg-white/10 hover:bg-white/20 px-8 py-4 font-semibold transition-all duration-300"
                 >
                   Contactar ejecutivo
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -336,19 +336,19 @@ import Link from "next/link";
             </div>
 
             <div className="flex items-center gap-3">
-              <a
+              <Link
                 href="/contacto"
                 className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10"
               >
                 Contacto
-              </a>
+              </Link>
 
-              <a
+              <Link
                 href="/cotizar"
                 className="rounded-xl bg-[#d62828] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#ef4444]"
               >
                 Cotizar
-              </a>
+              </Link>
             </div>
           </div>
 

@@ -68,7 +68,7 @@ import {
                 <img
                   src="/logo2.png"
                   alt="Grupo Patagonia"
-                  className="h-14 w-14 object-contain opacity-90"
+                  className="h-35 w-35 object-contain opacity-90"
                 />
 
                  <div className="flex flex-col">
@@ -202,19 +202,19 @@ import {
             </div>
 
             <div className="flex items-center gap-3">
-              <a
+              <Link
                 href="/contacto"
                 className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10"
               >
                 Contacto
-              </a>
+              </Link>
 
-              <a
+              <Link
                 href="/cotizar"
                 className="rounded-xl bg-[#d62828] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#ef4444]"
               >
                 Cotizar
-              </a>
+              </Link>
             </div>
           </div>
 

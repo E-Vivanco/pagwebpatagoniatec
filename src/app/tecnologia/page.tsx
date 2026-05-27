@@ -13,7 +13,7 @@ import {
     Network,
     BadgeCheck,
   } from "lucide-react";
-  
+  import Link from "next/link";
   const tecnologias = [
     {
       icon: Camera,
@@ -56,13 +56,13 @@ import {
         <section className="relative z-10 px-6 lg:px-16 py-20">
           <div className="max-w-7xl mx-auto">
             <div className="mb-10">
-              <a
+              <Link
                 href="/"
                 className="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 px-5 py-3 text-white font-semibold backdrop-blur-xl transition-all duration-300 hover:scale-105"
               >
                 <ArrowLeft className="h-5 w-5" />
                 Volver al inicio
-              </a>
+              </Link>
             </div>
   
             <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -71,7 +71,7 @@ import {
                 <img
                   src="/logo2.png"
                   alt="Grupo Patagonia"
-                  className="h-14 w-14 object-contain opacity-90"
+                  className="h-35 w-35 object-contain opacity-90"
                 />
 
                  <div className="flex flex-col">
@@ -96,19 +96,19 @@ import {
                 </p>
   
                 <div className="mt-8 flex flex-wrap gap-4">
-                  <a
+                  <Link
                     href="/cotizar"
                     className="rounded-xl bg-[#d62828] hover:bg-[#ef4444] px-7 py-4 font-semibold transition-all duration-300 shadow-[0_0_25px_rgba(220,38,38,0.35)]"
                   >
                     Cotizar tecnología
-                  </a>
+                  </Link>
   
-                  <a
+                  <Link
                     href="/contacto"
                     className="rounded-xl border border-white/10 bg-white/10 hover:bg-white/20 px-7 py-4 font-semibold transition-all duration-300"
                   >
                     Hablar con un especialista
-                  </a>
+                  </Link>
                 </div>
               </div>
   
@@ -223,19 +223,19 @@ import {
               </p>
   
               <div className="mt-10 flex flex-wrap gap-4">
-                <a
+                <Link
                   href="/cotizar"
                   className="rounded-xl bg-[#d62828] hover:bg-[#ef4444] px-8 py-4 font-semibold transition-all duration-300"
                 >
                   Solicitar cotización
-                </a>
+                </Link>
   
-                <a
+                <Link
                   href="/servicios"
                   className="rounded-xl border border-white/10 bg-white/10 hover:bg-white/20 px-8 py-4 font-semibold transition-all duration-300"
                 >
                   Ver servicios
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -268,19 +268,19 @@ import {
             </div>
 
             <div className="flex items-center gap-3">
-              <a
+              <Link
                 href="/contacto"
                 className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10"
               >
                 Contacto
-              </a>
+              </Link>
 
-              <a
+              <Link
                 href="/cotizar"
                 className="rounded-xl bg-[#d62828] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#ef4444]"
               >
                 Cotizar
-              </a>
+              </Link>
             </div>
           </div>
 
