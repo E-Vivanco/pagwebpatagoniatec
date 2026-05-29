@@ -12,9 +12,27 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+//export const metadata: Metadata = {
+//  title: "Grupo-Patagonia | Seguridad Integral",
+//  description: "Guardias de Seguridad para empresas",
+//};
+// app/layout.tsx
 export const metadata: Metadata = {
-  title: "Grupo-Patagonia",
-  description: "Guardias de Seguridad para empresas",
+  title: "Grupo Patagonia | Seguridad Privada Inteligente en Chile",
+  description: "Seguridad privada para empresas en Chile. Guardias profesionales, cámaras inteligentes, control de acceso y monitoreo 24/7. Más de 20 años protegiendo lo más importante.",
+  keywords: ["seguridad privada", "guardias de seguridad", "cámaras de vigilancia", "control de acceso", "monitoreo 24 horas", "seguridad empresarial", "Chile"],
+  authors: [{ name: "Grupo Patagonia" }],
+  openGraph: {
+    title: "Grupo Patagonia | Seguridad Privada Inteligente",
+    description: "Protección integral para empresas con tecnología avanzada y guardias profesionales.",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630 }],
+    locale: "es_CL",
+    type: "website",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
@@ -32,3 +50,28 @@ export default function RootLayout({
     </html>
   );
 }
+
+<script
+  type="application/ld+json"
+  dangerouslySetInnerHTML={{
+    __html: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Grupo-Patagonia",
+      "url": "https://pagwebpatagoniatec.vercel.app/",
+      "logo": "https://pagwebpatagoniatec.vercel.app/logo.png",
+      "description": "Empresa de seguridad privada con más de 20 años de experiencia en Chile",
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "Santiago",
+        "addressCountry": "CL"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+56-9-98425356",
+        "contactType": "customer service"
+      },
+      "areaServed": "Chile"
+    })
+  }}
+/>

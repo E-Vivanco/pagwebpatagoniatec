@@ -102,7 +102,7 @@ export default function PartimePage() {
   <div className="max-w-[620px]">
   <div className="flex items-center gap-4">
                 <img
-                  src="/logo2.png"
+                  src="/logo.png"
                   alt="Grupo Patagonia"
                   className="h-35 w-35 object-contain opacity-90"
                 />
@@ -133,8 +133,8 @@ export default function PartimePage() {
         href="/cotizar"
         className="
           rounded-xl
-          bg-[#d62828]
-          hover:bg-[#ef4444]
+          bg-red-600
+          hover:bg-red-700
           px-7
           py-4
           font-semibold
@@ -319,7 +319,7 @@ export default function PartimePage() {
             <div className="mt-10 flex flex-wrap gap-4">
               <Link
                 href="/cotizar"
-                className="rounded-xl bg-[#d62828] hover:bg-[#ef4444] px-8 py-4 font-semibold transition-all duration-300"
+                className="rounded-xl bg-red-600 hover:bg-red-700 px-8 py-4 font-semibold transition-all duration-300"
               >
                 Solicitar demostración
               </Link>
@@ -339,7 +339,7 @@ export default function PartimePage() {
 
             <div className="flex items-center gap-4">
               <img
-                src="/logo2.png"
+                src="/logo.png"
                 alt="Grupo Patagonia"
                 className="h-14 w-14 object-contain opacity-90"
               />
@@ -371,7 +371,7 @@ export default function PartimePage() {
 
               <Link
                 href="/cotizar"
-                className="rounded-xl bg-[#d62828] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#ef4444]"
+                className="rounded-xl bg-red-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-700"
               >
                 Cotizar
               </Link>

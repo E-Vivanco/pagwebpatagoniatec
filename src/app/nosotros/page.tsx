@@ -66,7 +66,7 @@ import {
               <div>
               <div className="flex items-center gap-4">
                 <img
-                  src="/logo2.png"
+                  src="/logo.png"
                   alt="Grupo Patagonia"
                   className="h-35 w-35 object-contain opacity-90"
                 />
@@ -179,7 +179,7 @@ import {
 
             <div className="flex items-center gap-4">
               <img
-                src="/logo2.png"
+                src="/logo.png"
                 alt="Grupo Patagonia"
                 className="h-14 w-14 object-contain opacity-90"
               />
@@ -211,7 +211,7 @@ import {
 
               <Link
                 href="/cotizar"
-                className="rounded-xl bg-[#d62828] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#ef4444]"
+                className="rounded-xl bg-red-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-700"
               >
                 Cotizar
               </Link>

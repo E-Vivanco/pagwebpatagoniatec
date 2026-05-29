@@ -9,13 +9,14 @@ import {
   RadioTower,
   Building2,
   ArrowRight,
-  Users, Clock, Award
+  Users, Clock, Award,
+  Phone,
 } from "lucide-react";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import FloatingChatBot from "@/components/FloatingChatBot";
 import Link from "next/link";
-//import { ArrowRight, Shield, Camera, Users, Clock, Award } from 'lucide-react';
+import { FaFacebookF, FaInstagram,FaLinkedin } from "react-icons/fa";
 
 
 const heroImages = [
@@ -103,7 +104,7 @@ export default function HomePage() {
           <nav className="relative flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl px-3 md:px-5 py-3 md:py-4 shadow-2xl">
   <div className="flex items-center gap-2 md:gap-4 shrink-0">
     <img
-      src="/logo2.png"
+      src="/logo.png"
       alt="Grupo Patagonia"
       className="h-45 w-45 md:h-30 md:w-30 object-contain brightness-110 contrast-125 drop-shadow-[0_0_5px_rgba(255,255,255,0.25)]"
     />
@@ -122,7 +123,7 @@ export default function HomePage() {
     ].map((item) => (
       <button
         key={item.label}
-        className="bg-[#0d4fb8] hover:bg-[#1b5fd1] text-white rounded-xl px-5 py-2.5 font-semibold tracking-wide transition-all duration-300 shadow-[0_0_20px_rgba(37,99,235,0.35)] hover:shadow-[0_0_30px_rgba(37,99,235,0.55)] hover:scale-105 border border-white/10 backdrop-blur-xl"
+        className="bg-[#0509A6] hover:bg-[#1b5fd1] text-white rounded-xl px-5 py-2.5 font-semibold tracking-wide transition-all duration-300 shadow-[0_0_20px_rgba(37,99,235,0.35)] hover:shadow-[0_0_30px_rgba(37,99,235,0.55)] hover:scale-105 border border-white/10 backdrop-blur-xl"
       >
         <Link
           href={item.href}
@@ -133,7 +134,7 @@ export default function HomePage() {
       </button>
     ))}
 
-    <button className="bg-[#d62828] hover:bg-[#ef4444] text-white rounded-xl px-6 py-2.5 font-semibold tracking-wide transition-all duration-300 shadow-[0_0_20px_rgba(220,38,38,0.35)] hover:shadow-[0_0_35px_rgba(239,68,68,0.55)] hover:scale-105 border border-red-300/20 backdrop-blur-xl">
+    <button className="bg-red-600 hover:bg-red-700 text-white rounded-xl px-6 py-2.5 font-semibold tracking-wide transition-all duration-300 shadow-[0_0_20px_rgba(220,38,38,0.35)] hover:shadow-[0_0_35px_rgba(239,68,68,0.55)] hover:scale-105 border border-red-300/20 backdrop-blur-xl">
       <Link
         href="/cotizar"
         className="flex items-center gap-2"
@@ -172,7 +173,7 @@ export default function HomePage() {
             key={item.label}
             href={item.href}
             onClick={() => setMenuOpen(false)}
-            className="rounded-xl bg-[#0d4fb8] px-5 py-3 font-semibold hover:bg-[#1b5fd1] transition"
+            className="rounded-xl bg-[#0509A6] px-5 py-3 font-semibold hover:bg-[#1b5fd1] transition"
           >
             {item.label}
           </Link>
@@ -181,7 +182,7 @@ export default function HomePage() {
         <Link
           href="/cotizar"
           onClick={() => setMenuOpen(false)}
-          className="mt-2 rounded-xl bg-[#d62828] px-5 py-3 font-semibold text-white hover:bg-[#ef4444] transition"
+          className="mt-2 rounded-xl bg-red-600 px-5 py-3 font-semibold text-white hover:bg-red-700 transition"
         >
           Cotizar
         </Link>
@@ -195,10 +196,10 @@ export default function HomePage() {
             <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-200 mb-6">
                 <Bot className="h-4 w-4" />
-                Protección inteligente  
+                Seguridad-Protección 
               </div>
             <h1 className="text-6xl md:text-7xl font-bold leading-[1.05] mb-6 tracking-tight">
-              Seguridad Privada Inteligente que<br />
+              Seguridad Privada <br />
               <span className="text-[#5B8CFF]">protege tu paz</span>
             </h1>
 
@@ -206,7 +207,97 @@ export default function HomePage() {
               Más de 20 años protegiendo empresas en Chile con guardias profesionales, 
               tecnología de vanguardia y monitoreo 24/7.
             </p>
+          {/*Botones redes*/}
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+               {/* FACEBOOK */}
+               <Link
+                 href="https://www.facebook.com/people/Grupo-Patagonia/61585588794342"
+                 target="_blank"
+                 className="
+                   flex items-center gap-2
+                   rounded-xl
+                   border border-white/10
+                   bg-white/5
+                   px-4 py-3
+                   text-white
+                   hover:bg-[#1877F2]/20
+                   transition-all
+                   duration-300
+                 "
+               >
+                 <FaFacebookF className="h-5 w-5 text-[#1877F2]" />
+                 <span className="text-sm font-medium">
+                   Facebook
+                 </span>
+               </Link>
 
+               {/* INSTAGRAM */}
+               <Link
+                 href="https://www.instagram.com/grupopatagonia_cl/"
+                 target="_blank"
+                 className="
+                   flex items-center gap-2
+                   rounded-xl
+                   border border-white/10
+                   bg-white/5
+                   px-4 py-3
+                   text-white
+                   hover:bg-pink-500/20
+                   transition-all
+                   duration-300
+                 "
+               >
+                 <FaInstagram className="h-5 w-5 text-pink-400" />
+                 <span className="text-sm font-medium">
+                   Instagram
+                 </span>
+               </Link>
+                
+                {/* Linkedin */}
+               <Link
+                 href="https://www.linkedin.com/in/grupo-patagonia-b245981ba/"
+                 target="_blank"
+                 className="
+                   flex items-center gap-2
+                   rounded-xl
+                   border border-white/10
+                   bg-white/5
+                   px-4 py-3
+                   text-white
+                   hover:bg-[#1877F2]/20
+                   transition-all
+                   duration-300
+                 "
+               >
+                 <FaLinkedin className="h-5 w-5 text-[#1877F2]" />
+                 <span className="text-sm font-medium">
+                   Linkedin
+                 </span>
+               </Link>
+
+               {/* CALL CENTER */}
+               <Link
+                 href="https://wa.me/56227567113?text=Hola,%20necesito%20información%20sobre%20sus%20servicios"
+                 className="
+                   flex items-center gap-2
+                   rounded-xl
+                   border border-green-400/20
+                   bg-green-500/10
+                   px-5 py-3
+                   text-white
+                   hover:bg-green-500/20
+                   transition-all
+                   duration-300
+                   shadow-[0_0_15px_rgba(34,197,94,0.15)]
+                 "
+               >
+                 <Phone className="h-5 w-5 text-green-400" />
+                 <span className="font-semibold">
+                  +56227567113
+                 </span>
+               </Link>
+            </div>
+            <br/>
             {/* Trust Bar */}
             <div className="flex flex-wrap gap-x-10 gap-y-6 mb-12 text-sm">
               <div className="flex items-center gap-3">
@@ -235,10 +326,23 @@ export default function HomePage() {
               <div className="mt-8 flex flex-col sm:flex-row gap-4">
                 <Link 
                 href="/cotizar"
-                className="rounded-2xl bg-[#d62828] px-8 py-4 font-semibold text-white hover:bg-[#ef4444] transition flex items-center justify-center"
+                className="
+                bg-red-600
+                hover:bg-red-700
+                active:scale-[0.98]
+                active:shadow-[0_0_18px_rgba(239,68,68,0.45)]
+                text-white
+                text-lg
+                px-10
+                py-7
+                rounded-xl
+                font-semibold
+                transition-all
+                duration-200
+                shadow-[0_0_10px_rgba(220,38,38,0.18)]
+              "
                 >
                   Cotizar Ahora
-                  <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
 
                 <Link
@@ -246,100 +350,130 @@ export default function HomePage() {
                    target="_blank"
                    rel="noopener noreferrer"
                    className="
-                     rounded-xl
                      border
-                     border-white/10
-                     bg-white/10
-                     hover:bg-white/20
-                     px-7
-                     py-4
-                     font-semibold
+                     border-white/30
+                     bg-white/5
+                     hover:bg-white/10
+                     text-white
+                     text-lg
+                     px-10
+                     py-7
+                     rounded-xl
+                     backdrop-blur-xl
                      transition-all
                      duration-300
-                     backdrop-blur-xl
-                   "
+                     hover:scale-105
+                     shadow-[0_0_25px_rgba(255,255,255,0.08)]
+                     "
                   >                 
-                    Hablar con un experto <MessageCircle className="h-5 w-5" />
+                    Hablar con un experto 
                 </Link>
               </div>
             </div>
 
+            
             {/* RIGHT */}
-            <div className="relative">
-              <div className="rounded-[2rem] border border-white/10 bg-slate-950/70 p-5 shadow-2xl backdrop-blur-xl">
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="bg-white/5 border border-white/10 rounded-2xl p-5">
-                    <Camera className="h-8 w-8 mb-4 text-blue-300" />
+              <div className="relative">
+                <div className="rounded-[2rem] border border-white/10 bg-slate-950/70 p-5 shadow-2xl backdrop-blur-xl">
+                  <div className="grid grid-cols-2 gap-4">
+                    {/* CAMARAS */}
+                    <div className="bg-white/5 border border-white/10 rounded-2xl p-5 hover:bg-white/10 transition">
+                      <Camera className="h-8 w-8 mb-4 text-blue-300" />
 
-                    <p className="text-3xl font-black"></p>
+                      <p className="text-3xl font-black">24/7</p>
 
-                    <p className="text-3x1 text-slate-300">
-                      Cámaras monitoreadas
-                    </p>
-                  </div>
-
-                  <div className="bg-white/5 border border-white/10 rounded-2xl p-5">
-                    <ShieldCheck className="h-8 w-8 mb-4 text-blue-300" />
-
-                    <p className="text-3xl font-black">99.8%</p>
-
-                    <p className="text-sm text-slate-300">
-                      Cumplimiento
-                    </p>
-                  </div>
-
-                  <div className="col-span-2 rounded-2xl border border-white/10 bg-[#071126] p-5">
-                    <div className="flex items-center justify-between mb-4">
-                      <p className="font-semibold">
-                        Dashboard operacional
+                      <p className="text-sm text-slate-300">
+                        Cámaras monitoreadas
                       </p>
-
-                      <span className="text-xs rounded-full bg-blue-500/20 text-blue-200 px-3 py-1">
-                        En vivo
-                      </span>
                     </div>
 
-                    <div className="space-y-3">
-                      {[78, 54, 92, 66].map((v, i) => (
-                        <div
-                          key={i}
-                          className="h-3 rounded-full bg-white/10 overflow-hidden"
-                        >
+                    {/* CUMPLIMIENTO */}
+                    <div className="bg-white/5 border border-white/10 rounded-2xl p-5 hover:bg-white/10 transition">
+                      <ShieldCheck className="h-8 w-8 mb-4 text-blue-300" />
+
+                      <p className="text-3xl font-black">99.8%</p>
+
+                      <p className="text-sm text-slate-300">
+                        Cumplimiento operativo
+                      </p>
+                    </div>
+
+                    {/* DASHBOARD */}
+                    <div className="col-span-2 rounded-2xl border border-white/10 bg-[#071126] p-5">
+                      <div className="flex items-center justify-between mb-5">
+                        <p className="font-semibold">
+                          Dashboard operacional
+                        </p>
+
+                        <span className="inline-flex items-center gap-2 text-xs rounded-full bg-green-500/10 text-green-300 px-3 py-1 border border-green-400/20">
+                          <span className="relative flex h-2.5 w-2.5">
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
+                            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-400" />
+                          </span>
+                          En vivo
+                        </span>
+                      </div>
+
+                      {/* MINI GRAFICO */}
+                      <div className="mb-6 flex items-end gap-3 h-28 rounded-2xl border border-white/10 bg-black/20 px-4 py-4">
+                        {[45, 70, 55, 88, 64, 92, 78].map((v, i) => (
                           <div
-                            className="h-full bg-[#003785]"
-                            style={{ width: `${v}%` }}
+                            key={i}
+                            className="flex-1 rounded-t-xl bg-gradient-to-t from-[#003785] to-blue-300 shadow-[0_0_12px_rgba(59,130,246,0.35)] transition-all duration-500 hover:scale-y-105"
+                            style={{ height: `${v}%` }}
                           />
+                        ))}
+                      </div>
+                      
+                      {/* KPIS */}
+                      <div className="grid grid-cols-3 gap-3">
+                        <div className="rounded-xl bg-white/5 border border-white/10 p-3">
+                          <p className="text-lg font-black text-white">18</p>
+                          <p className="text-[11px] text-slate-400">
+                            Eventos
+                          </p>
                         </div>
-                      ))}
+                      
+                        <div className="rounded-xl bg-white/5 border border-white/10 p-3">
+                          <p className="text-lg font-black text-white">04</p>
+                          <p className="text-[11px] text-slate-400">
+                            Alertas
+                          </p>
+                        </div>
+                      
+                        <div className="rounded-xl bg-white/5 border border-white/10 p-3">
+                          <p className="text-lg font-black text-white">12</p>
+                          <p className="text-[11px] text-slate-400">
+                            Rondas
+                          </p>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
+                      
+          {/* BADGE PROTECCION */}
+          <div className="absolute -bottom-7 left-4 inline-flex items-center gap-2 bg-black/70 border border-white/10 backdrop-blur-md px-4 py-2 rounded-full text-sm shadow-2xl">
+            <span className="relative flex h-3 w-3">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500" />
+            </span>
 
-              {/* CHATBOT */}
-              <div className="absolute -bottom-8 -left-4 max-w-xs rounded-2xl border border-white/10 bg-black/70 p-4 backdrop-blur-xl shadow-2xl">
-                <div className="flex gap-3 items-start">
-                  <div className="h-12 w-12 rounded-xl bg-[#003785] flex items-center justify-center">
-                    <Bot />
-                  </div>
-
-                  <p className="text-sm text-slate-200">
-                    Realiza tu consulta de seguridad
-                  
-                  </p>
-                </div>
-              </div>
-
-              {/* WHATSAPP */}
-              <Link
-                href="https://wa.me/56998425356"
-                target="_blank"
-                className="absolute -bottom-10 right-6 h-20 w-20 rounded-3xl bg-green-500 flex items-center justify-center shadow-2xl shadow-green-950/50 hover:scale-105 transition"
-              >
-                <MessageCircle className="h-11 w-11 text-white" />
-              </Link>
-            </div>
+            <span className="text-slate-100 font-semibold">
+              PROTECCIÓN INTELIGENTE 24/7
+            </span>
           </div>
+
+          {/* WHATSAPP */}
+          <Link
+            href="https://wa.me/56227567113"
+            target="_blank"
+            className="absolute -bottom-10 right-6 h-20 w-20 rounded-3xl bg-green-500 flex items-center justify-center shadow-2xl shadow-green-950/50 hover:scale-105 transition"
+          >
+            <MessageCircle className="h-11 w-11 text-white" />
+          </Link>
+        </div>
+        </div>
         </div>
       </section>
 
@@ -389,9 +523,9 @@ export default function HomePage() {
 
             <div className="flex items-center gap-4">
               <img
-                src="/logo2.png"
+                src="/logo.png"
                 alt="Grupo Patagonia"
-                className="h-14 w-14 object-contain opacity-90"
+                className="h-25 w-25 object-contain opacity-90"
               />
 
               <div>
@@ -414,14 +548,14 @@ export default function HomePage() {
             <div className="flex items-center gap-3">
               <Link
                 href="/contacto"
-                className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10"
+                className="rounded-xl bg-[#0509A6] px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/10"
               >
                 Contacto
               </Link>
 
               <Link
                 href="/cotizar"
-                className="rounded-xl bg-[#d62828] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#ef4444]"
+                className="rounded-xl bg-red-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-500"
               >
                 Cotizar
               </Link>

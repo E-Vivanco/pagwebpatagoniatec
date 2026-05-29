@@ -90,7 +90,7 @@ import Link from "next/link";
               <div className="max-w-[660px]">
               <div className="flex items-center gap-4">
                 <img
-                  src="/logo2.png"
+                  src="/logo.png"
                   alt="Grupo Patagonia"
                   className="h-35 w-35 object-contain opacity-90"
                 />
@@ -119,7 +119,7 @@ import Link from "next/link";
                 <div className="mt-8 flex flex-wrap gap-4">
                   <Link
                     href="/cotizar"
-                    className="rounded-xl bg-[#d62828] hover:bg-[#ef4444] px-7 py-4 font-semibold transition-all duration-300 shadow-[0_0_25px_rgba(220,38,38,0.35)]"
+                    className="rounded-xl bg-red-600 hover:bg-red-700 px-7 py-4 font-semibold transition-all duration-300 shadow-[0_0_25px_rgba(220,38,38,0.35)]"
                   >
                     Iniciar registro
                   </Link>
@@ -293,7 +293,7 @@ import Link from "next/link";
               <div className="mt-10 flex flex-wrap gap-4">
                 <Link
                   href="/cotizar"
-                  className="rounded-xl bg-[#d62828] hover:bg-[#ef4444] px-8 py-4 font-semibold transition-all duration-300"
+                  className="rounded-xl bg-red-600 hover:bg-red-700 px-8 py-4 font-semibold transition-all duration-300"
                 >
                   Solicitar demostración
                 </Link>
@@ -313,7 +313,7 @@ import Link from "next/link";
 
             <div className="flex items-center gap-4">
               <img
-                src="/logo2.png"
+                src="/logo.png"
                 alt="Grupo Patagonia"
                 className="h-14 w-14 object-contain opacity-90"
               />
@@ -345,7 +345,7 @@ import Link from "next/link";
 
               <Link
                 href="/cotizar"
-                className="rounded-xl bg-[#d62828] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#ef4444]"
+                className="rounded-xl bg-red-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-700"
               >
                 Cotizar
               </Link>
