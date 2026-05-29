@@ -182,7 +182,7 @@ import { supabase } from "../../lib/SupabaseClient";
   
               <div className="rounded-[2rem] border border-white/10 bg-white/[0.06] backdrop-blur-xl p-6 md:p-8 shadow-2xl">
                 <div className="flex items-center gap-4 mb-8">
-                  <div className="h-14 w-14 rounded-2xl bg-[#d62828] flex items-center justify-center shadow-[0_0_25px_rgba(220,38,38,0.35)]">
+                  <div className="h-14 w-14 rounded-2xl bg-red-700 flex items-center justify-center shadow-[0_0_25px_rgba(220,38,38,0.35)]">
                     <Send className="h-7 w-7 text-white" />
                   </div>
   

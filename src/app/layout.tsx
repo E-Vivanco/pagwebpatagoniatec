@@ -12,11 +12,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-//export const metadata: Metadata = {
-//  title: "Grupo-Patagonia | Seguridad Integral",
-//  description: "Guardias de Seguridad para empresas",
-//};
-// app/layout.tsx
+
 export const metadata: Metadata = {
   title: "Grupo Patagonia | Seguridad Privada Inteligente en Chile",
   description: "Seguridad privada para empresas en Chile. Guardias profesionales, cámaras inteligentes, control de acceso y monitoreo 24/7. Más de 20 años protegiendo lo más importante.",

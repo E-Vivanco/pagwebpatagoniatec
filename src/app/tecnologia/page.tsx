@@ -98,7 +98,7 @@ import {
                 <div className="mt-8 flex flex-wrap gap-4">
                   <Link
                     href="/cotizar"
-                    className="rounded-xl bg-[#d62828] hover:bg-[#ef4444] px-7 py-4 font-semibold transition-all duration-300 shadow-[0_0_25px_rgba(220,38,38,0.35)]"
+                    className="rounded-xl bg-red-700 hover:bg-red-600 px-7 py-4 font-semibold transition-all duration-300 shadow-[0_0_25px_rgba(220,38,38,0.35)]"
                   >
                     Cotizar tecnología
                   </Link>
@@ -225,7 +225,7 @@ import {
               <div className="mt-10 flex flex-wrap gap-4">
                 <Link
                   href="/cotizar"
-                  className="rounded-xl bg-[#d62828] hover:bg-[#ef4444] px-8 py-4 font-semibold transition-all duration-300"
+                  className="rounded-xl bg-red-700 hover:bg-red-600 px-8 py-4 font-semibold transition-all duration-300"
                 >
                   Solicitar cotización
                 </Link>

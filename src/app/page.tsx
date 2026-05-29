@@ -318,7 +318,7 @@ export default function HomePage() {
                 <Clock className="text-[#5B8CFF]" />
                 <div>
                   <div className="font-semibold">Respuestas</div>
-                  <div className="text-gray-400"> Ráppidas</div>
+                  <div className="text-gray-400"> Rápidas</div>
                 </div>
               </div>
             </div>
