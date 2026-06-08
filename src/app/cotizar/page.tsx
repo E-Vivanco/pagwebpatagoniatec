@@ -199,7 +199,7 @@ export default function CotizarPage() {
 
             <div className="rounded-[2rem] border border-white/10 bg-white/[0.06] backdrop-blur-xl p-6 md:p-8 shadow-2xl">
               <div className="flex items-center gap-4 mb-8">
-                <div className="h-14 w-14 rounded-2xl bg-[#d62828] flex items-center justify-center shadow-[0_0_25px_rgba(220,38,38,0.35)]">
+                <div className="h-14 w-14 rounded-2xl bg-red-700 flex items-center justify-center shadow-[0_0_25px_rgba(220,38,38,0.35)]">
                   <Send className="h-7 w-7 text-white" />
                 </div>
 
@@ -391,7 +391,7 @@ export default function CotizarPage() {
                   type="button"
                   onClick={handleSubmit}
                   disabled={loading}
-                  className="mt-3 rounded-xl bg-[#d62828] hover:bg-[#ef4444] disabled:opacity-60 disabled:cursor-not-allowed px-7 py-4 font-semibold transition-all duration-300 shadow-[0_0_25px_rgba(220,38,38,0.35)] hover:scale-[1.02]"
+                  className="mt-3 rounded-xl bg-red-700 hover:bg-red-600 disabled:opacity-60 disabled:cursor-not-allowed px-7 py-4 font-semibold transition-all duration-300 shadow-[0_0_25px_rgba(220,38,38,0.35)] hover:scale-[1.02]"
                 >
                   {loading ? "Enviando..." : "Enviar solicitud de cotización"}
                 </button>
@@ -407,7 +407,7 @@ export default function CotizarPage() {
               <img
                 src="/logo.png"
                 alt="Grupo Patagonia"
-                className="h-14 w-14 object-contain opacity-90"
+                className="h-25 w-25 object-contain opacity-90"
               />
 
               <div>

@@ -118,10 +118,10 @@ import Link from "next/link";
   
                 <div className="mt-8 flex flex-wrap gap-4">
                   <Link
-                    href="/cotizar"
+                    href="https://enrolar.grupo-patagonia.com/"
                     className="rounded-xl bg-red-600 hover:bg-red-700 px-7 py-4 font-semibold transition-all duration-300 shadow-[0_0_25px_rgba(220,38,38,0.35)]"
                   >
-                    Iniciar registro
+                    Iniciar enrolamiento
                   </Link>
   
                   <Link
@@ -315,7 +315,7 @@ import Link from "next/link";
               <img
                 src="/logo.png"
                 alt="Grupo Patagonia"
-                className="h-14 w-14 object-contain opacity-90"
+                className="h-25 w-25 object-contain opacity-90"
               />
 
               <div>

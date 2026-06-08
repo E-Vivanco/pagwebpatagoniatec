@@ -319,7 +319,7 @@ import { supabase } from "../../lib/SupabaseClient";
               <img
                 src="/logo.png"
                 alt="Grupo Patagonia"
-                className="h-14 w-14 object-contain opacity-90"
+                className="h-25 w-25 object-contain opacity-90"
               />
 
               <div>

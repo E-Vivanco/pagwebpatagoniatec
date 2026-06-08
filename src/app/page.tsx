@@ -13,11 +13,12 @@ import {
   Phone,
 } from "lucide-react";
 import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import FloatingChatBot from "@/components/FloatingChatBot";
 import Link from "next/link";
 import { FaFacebookF, FaInstagram,FaLinkedin } from "react-icons/fa";
-
+import { supabase } from "@/lib/SupabaseClient";
+import { LogIn, LogOut, LayoutDashboard } from "lucide-react";
 
 const heroImages = [
   "/hero/imagen_0.jpg",
@@ -54,6 +55,29 @@ const services = [
 
 export default function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [userEmail, setUserEmail] = useState<string | null>(null);
+
+  useEffect(() => {
+    const cargarUsuario = async () => {
+      const { data } = await supabase.auth.getUser();
+      setUserEmail(data.user?.email ?? null);
+    };
+
+    cargarUsuario();
+
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUserEmail(session?.user?.email ?? null);
+    });
+
+    return () => {
+      listener.subscription.unsubscribe();
+    };
+  }, []);
+
+  const logout = async () => {
+    await supabase.auth.signOut();
+    setUserEmail(null);
+  };
   return (
     <main className="min-h-screen bg-[#0a2d6f] text-white overflow-hidden relative">
        {/* BACKGROUND CAROUSEL */}
@@ -102,16 +126,33 @@ export default function HomePage() {
 
           {/* NAVBAR */}
           <nav className="relative flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl px-3 md:px-5 py-3 md:py-4 shadow-2xl">
-  <div className="flex items-center gap-2 md:gap-4 shrink-0">
-    <img
-      src="/logo.png"
-      alt="Grupo Patagonia"
-      className="h-45 w-45 md:h-30 md:w-30 object-contain brightness-110 contrast-125 drop-shadow-[0_0_5px_rgba(255,255,255,0.25)]"
-    />
-  </div>
+          <div className="flex flex-col items-center shrink-0">
+          <img
+            src="/logo.png"
+            alt="Grupo Patagonia"
+            className="h-45 w-45 md:h-30 md:w-30 object-contain brightness-110 contrast-125 drop-shadow-[0_0_5px_rgba(255,255,255,0.25)]"
+          />
 
+          <div
+          className="
+          mt-2
+          px-2
+          py-2
+          rounded-md
+          bg-[#2a2f36]
+          border
+          border-slate-600/40
+          shadow-[0_4px_20px_rgba(0,0,0,0.35)]
+        "
+          >
+            <h1 className="text-lg md:text-xm font-black tracking-[0.11em] uppercase">
+  <span className="text-[#5B8CFF]">Grupo</span>
+  <span className="text-[#fff] ml-1">Patagonia</span>
+</h1>
+          </div>
+        </div>
   {/* DESKTOP */}
-  <div className="hidden lg:flex items-center gap-3 text-xs md:text-sm text-slate-200 whitespace-nowrap px-2">
+  <div className="hidden lg:flex items-center gap-3 text-xs md:text-sm text-slate-200 whitespace-nowrap px-1">
     {[
       { label: "Inicio", href: "/" },
       { label: "Servicios", href: "/servicios" },
@@ -138,11 +179,73 @@ export default function HomePage() {
       <Link
         href="/cotizar"
         className="flex items-center gap-2"
+        
       >
         Cotizar
       </Link>
+      
     </button>
-  </div>
+    <div className="hidden lg:flex items-center gap-2 hover:scale-110 shadow-[0_0_15px_rgba(...)]">
+        {userEmail ? (
+          <>
+            <Link
+              href="/admin-web"
+              title="Panel de administración"
+              className="
+                h-11 w-11
+                rounded-xl
+                border border-white/10
+                bg-white/10
+                flex items-center justify-center
+                text-white
+                hover:bg-[#0d4fb8]
+                transition-all
+                duration-300
+              "
+            >
+              <LayoutDashboard className="h-5 w-5" />
+            </Link>
+        
+            <button
+              onClick={logout}
+              title="Cerrar sesión"
+              className="
+                h-11 w-11
+                rounded-xl
+                border border-white/10
+                bg-white/10
+                flex items-center justify-center
+                text-white
+                hover:bg-red-600
+                transition-all
+                duration-300
+              "
+            >
+              <LogOut className="h-5 w-5" />
+            </button>
+          </>
+        ) : (
+          <Link
+            href="/login"
+            title="Iniciar sesión"
+            className="
+              h-11 w-11
+              rounded-xl
+              border border-white/10
+              bg-white/10
+              flex items-center justify-center
+              text-white
+              hover:bg-green-600
+              transition-all
+              duration-300
+            "
+          >
+            <LogIn className="h-5 w-5" />
+          </Link>
+        )}
+      </div>
+        
+    </div>
 
   {/* MOBILE BUTTON */}
   <button
@@ -173,7 +276,7 @@ export default function HomePage() {
             key={item.label}
             href={item.href}
             onClick={() => setMenuOpen(false)}
-            className="rounded-xl bg-[#0509A6] px-5 py-3 font-semibold hover:bg-[#1b5fd1] transition"
+            className="rounded-xl bg-[#0509A6] hover:bg-[#1b5fd1] px-5 py-3 font-semibold transition"
           >
             {item.label}
           </Link>
@@ -187,6 +290,35 @@ export default function HomePage() {
           Cotizar
         </Link>
       </div>
+        {userEmail ? (
+          <>
+            <Link
+              href="/admin-web"
+              onClick={() => setMenuOpen(false)}
+              className="rounded-xl bg-white/10 px-5 py-3 font-semibold text-white hover:bg-white/20 transition"
+            >
+              Admin
+            </Link>
+              
+            <button
+              onClick={() => {
+                logout();
+                setMenuOpen(false);
+              }}
+              className="rounded-xl border border-white/10 bg-black/20 px-5 py-3 text-left font-semibold text-white hover:bg-white/10 transition"
+            >
+              Salir
+            </button>
+          </>
+        ) : (
+          <Link
+            href="/login"
+            onClick={() => setMenuOpen(false)}
+            className="rounded-xl border border-white/10 bg-white/10 px-5 py-3 font-semibold text-white hover:bg-white/20 transition"
+          >
+            Login
+          </Link>
+        )}
     </div>
   )}
 </nav>

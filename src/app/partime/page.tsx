@@ -130,7 +130,7 @@ export default function PartimePage() {
 
     <div className="mt-8 flex flex-wrap gap-4">
       <Link
-        href="/cotizar"
+        href="https://partime.grupo-patagonia.com/forms/partime"
         className="
           rounded-xl
           bg-red-600
@@ -341,7 +341,7 @@ export default function PartimePage() {
               <img
                 src="/logo.png"
                 alt="Grupo Patagonia"
-                className="h-14 w-14 object-contain opacity-90"
+                className="h-25 w-25 object-contain opacity-90"
               />
 
               <div>
