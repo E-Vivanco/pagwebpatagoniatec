@@ -7,6 +7,7 @@ import {
   ArrowLeft,
   RefreshCw,
   UserCircle,
+  MessageSquare,
 } from "lucide-react";
 
 type Perfil = {
@@ -60,11 +61,22 @@ type ChatLead = {
   created_at: string;
 };
 
+type Gestion = {
+  id: number;
+  tipo_gestion: string;
+  comentario: string | null;
+  usuario_nombre: string | null;
+  usuario_email: string | null;
+  created_at: string;
+};
+
 export default function AdminWebPage() {
   const [perfil, setPerfil] = useState<Perfil | null>(null);
   const [cotizaciones, setCotizaciones] = useState<Cotizacion[]>([]);
   const [contactos, setContactos] = useState<Contacto[]>([]);
   const [chatLeads, setChatLeads] = useState<ChatLead[]>([]);
+  // mapa: origen_id → lista de gestiones
+  const [gestiones, setGestiones] = useState<Record<number, Gestion[]>>({});
   const [loading, setLoading] = useState(false);
   const [tab, setTab] = useState<"cotizaciones" | "contactos" | "chat">("cotizaciones");
   const [busquedaNombre, setBusquedaNombre] = useState("");
@@ -141,8 +153,29 @@ export default function AdminWebPage() {
 
       const { data, count, error } = await query.range(from, to);
       if (!error) {
-        setCotizaciones((data || []) as Cotizacion[]);
+        const items = (data || []) as Cotizacion[];
+        setCotizaciones(items);
         setTotalCotizaciones(count || 0);
+
+        // Cargar historial de gestiones para estos registros
+        if (items.length > 0) {
+          const ids = items.map((i) => i.id);
+          const { data: gData } = await supabase
+            .schema("comercial")
+            .from("gestiones")
+            .select("id, origen_id, tipo_gestion, comentario, usuario_nombre, usuario_email, created_at")
+            .eq("origen_schema", "comercial")
+            .eq("origen_tabla", "cotizaciones")
+            .in("origen_id", ids)
+            .order("created_at", { ascending: false });
+
+          const mapa: Record<number, Gestion[]> = {};
+          for (const g of gData || []) {
+            if (!mapa[g.origen_id]) mapa[g.origen_id] = [];
+            mapa[g.origen_id].push(g as Gestion);
+          }
+          setGestiones(mapa);
+        }
       }
     }
 
@@ -159,8 +192,28 @@ export default function AdminWebPage() {
 
       const { data, count, error } = await query.range(from, to);
       if (!error) {
-        setContactos((data || []) as Contacto[]);
+        const items = (data || []) as Contacto[];
+        setContactos(items);
         setTotalContactos(count || 0);
+
+        if (items.length > 0) {
+          const ids = items.map((i) => i.id);
+          const { data: gData } = await supabase
+            .schema("comercial")
+            .from("gestiones")
+            .select("id, origen_id, tipo_gestion, comentario, usuario_nombre, usuario_email, created_at")
+            .eq("origen_schema", "web")
+            .eq("origen_tabla", "contactos")
+            .in("origen_id", ids)
+            .order("created_at", { ascending: false });
+
+          const mapa: Record<number, Gestion[]> = {};
+          for (const g of gData || []) {
+            if (!mapa[g.origen_id]) mapa[g.origen_id] = [];
+            mapa[g.origen_id].push(g as Gestion);
+          }
+          setGestiones(mapa);
+        }
       }
     }
 
@@ -177,8 +230,28 @@ export default function AdminWebPage() {
 
       const { data, count, error } = await query.range(from, to);
       if (!error) {
-        setChatLeads((data || []) as ChatLead[]);
+        const items = (data || []) as ChatLead[];
+        setChatLeads(items);
         setTotalChat(count || 0);
+
+        if (items.length > 0) {
+          const ids = items.map((i) => i.id);
+          const { data: gData } = await supabase
+            .schema("comercial")
+            .from("gestiones")
+            .select("id, origen_id, tipo_gestion, comentario, usuario_nombre, usuario_email, created_at")
+            .eq("origen_schema", "web")
+            .eq("origen_tabla", "chatbot_leads")
+            .in("origen_id", ids)
+            .order("created_at", { ascending: false });
+
+          const mapa: Record<number, Gestion[]> = {};
+          for (const g of gData || []) {
+            if (!mapa[g.origen_id]) mapa[g.origen_id] = [];
+            mapa[g.origen_id].push(g as Gestion);
+          }
+          setGestiones(mapa);
+        }
       }
     }
 
@@ -247,6 +320,7 @@ export default function AdminWebPage() {
         comentario,
         usuario_id: userData.user?.id,
         usuario_email: userData.user?.email,
+        usuario_nombre: perfil?.nombre_completo ?? null,
       });
 
     if (gestionError) {
@@ -406,6 +480,7 @@ export default function AdminWebPage() {
                   value={item.comentario_interno}
                   onGuardar={(texto) => guardarComentario("comercial", "cotizaciones", item.id, texto)}
                 />
+                <HistorialGestiones gestiones={gestiones[item.id] || []} />
               </LeadCard>
             ))}
           </div>
@@ -436,6 +511,7 @@ export default function AdminWebPage() {
                   value={item.comentario_interno}
                   onGuardar={(texto) => guardarComentario("web", "contactos", item.id, texto)}
                 />
+                <HistorialGestiones gestiones={gestiones[item.id] || []} />
               </LeadCard>
             ))}
           </div>
@@ -465,6 +541,7 @@ export default function AdminWebPage() {
                   value={item.comentario_interno}
                   onGuardar={(texto) => guardarComentario("web", "chatbot_leads", item.id, texto)}
                 />
+                <HistorialGestiones gestiones={gestiones[item.id] || []} />
               </LeadCard>
             ))}
           </div>
@@ -629,6 +706,59 @@ function ComentarioInterno({
       >
         Guardar comentario
       </button>
+    </div>
+  );
+}
+
+function HistorialGestiones({ gestiones }: { gestiones: Gestion[] }) {
+  if (gestiones.length === 0) return null;
+
+  return (
+    <div className="mt-6">
+      <div className="mb-3 flex items-center gap-2">
+        <MessageSquare className="h-4 w-4 text-blue-300" />
+        <p className="text-sm font-semibold text-blue-200">
+          Historial de gestiones ({gestiones.length})
+        </p>
+      </div>
+
+      <div className="relative space-y-0">
+        {/* línea vertical de la timeline */}
+        <div className="absolute left-[11px] top-2 bottom-2 w-px bg-white/10" />
+
+        {gestiones.map((g, i) => (
+          <div key={g.id} className="relative flex gap-4 pb-4 last:pb-0">
+            {/* dot */}
+            <div
+              className={`relative z-10 mt-1 h-[22px] w-[22px] flex-shrink-0 rounded-full border-2 flex items-center justify-center text-[10px] font-bold
+                ${i === 0
+                  ? "border-blue-400 bg-blue-500/20 text-blue-300"
+                  : "border-white/20 bg-white/5 text-slate-400"
+                }`}
+            >
+              {gestiones.length - i}
+            </div>
+
+            {/* contenido */}
+            <div className="flex-1 rounded-2xl border border-white/[0.08] bg-black/20 px-4 py-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-sm font-semibold text-white">
+                  {g.usuario_nombre ?? g.usuario_email ?? "Usuario desconocido"}
+                </span>
+                <span className="text-xs text-slate-500">
+                  {new Date(g.created_at).toLocaleString("es-CL")}
+                </span>
+              </div>
+              {g.comentario && (
+                <p className="mt-1 text-sm text-slate-300">{g.comentario}</p>
+              )}
+              <span className="mt-2 inline-block rounded-full bg-white/5 px-2 py-0.5 text-[11px] text-slate-400">
+                {g.tipo_gestion}
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
