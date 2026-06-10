@@ -6,7 +6,12 @@ import Link from "next/link";
 import {
   ArrowLeft,
   RefreshCw,
+  UserCircle,
 } from "lucide-react";
+
+type Perfil = {
+  nombre_completo: string;
+};
 
 type Cotizacion = {
   id: number;
@@ -56,6 +61,7 @@ type ChatLead = {
 };
 
 export default function AdminWebPage() {
+  const [perfil, setPerfil] = useState<Perfil | null>(null);
   const [cotizaciones, setCotizaciones] = useState<Cotizacion[]>([]);
   const [contactos, setContactos] = useState<Contacto[]>([]);
   const [chatLeads, setChatLeads] = useState<ChatLead[]>([]);
@@ -70,25 +76,38 @@ export default function AdminWebPage() {
   const [totalContactos, setTotalContactos] = useState(0);
   const [totalChat, setTotalChat] = useState(0);
 
-  // ─── FIX 1: Verificar sesión UNA SOLA VEZ al montar ───────────────────────
+  // ─── Verificar sesión y cargar perfil ────────────────────────────────────
   useEffect(() => {
     const verificarSesion = async () => {
       const { data } = await supabase.auth.getUser();
       if (!data.user) {
         window.location.href = "/login";
+        return;
+      }
+
+      // Cargar nombre_completo desde core3.perfiles3
+      const { data: perfilData, error } = await supabase
+        .schema("core3")
+        .from("perfiles3")
+        .select("nombre_completo")
+        .eq("id", data.user.id)
+        .single();
+
+      if (!error && perfilData) {
+        setPerfil(perfilData as Perfil);
       }
     };
+
     verificarSesion();
   }, []);
 
-  // ─── FIX 2: cargarDatos separado, totales en paralelo con Promise.all ─────
+  // ─── Cargar datos paginados ───────────────────────────────────────────────
   const cargarDatos = useCallback(async () => {
     setLoading(true);
 
     const from = (page - 1) * PAGE_SIZE;
     const to = from + PAGE_SIZE - 1;
 
-    // Totales de los 3 tabs simultáneamente (head:true = solo count, sin data)
     const [{ count: cCot }, { count: cCon }, { count: cChat }] =
       await Promise.all([
         supabase
@@ -109,7 +128,6 @@ export default function AdminWebPage() {
     setTotalContactos(cCon || 0);
     setTotalChat(cChat || 0);
 
-    // Cargar datos paginados solo del tab activo
     if (tab === "cotizaciones") {
       let query = supabase
         .schema("comercial")
@@ -167,7 +185,6 @@ export default function AdminWebPage() {
     setLoading(false);
   }, [page, tab, estadoFiltro, busquedaNombre, busquedaCorreo]);
 
-  // ─── FIX 3: useEffect solo dispara cargarDatos (sesión ya verificada) ─────
   useEffect(() => {
     cargarDatos();
   }, [cargarDatos]);
@@ -264,13 +281,25 @@ export default function AdminWebPage() {
             Volver al inicio
           </Link>
 
-          <button
-            onClick={cargarDatos}
-            className="inline-flex items-center gap-2 rounded-xl bg-red-600 px-5 py-3 font-semibold hover:bg-red-700"
-          >
-            <RefreshCw className={`h-5 w-5 ${loading ? "animate-spin" : ""}`} />
-            {loading ? "Actualizando..." : "Actualizar"}
-          </button>
+          <div className="flex flex-wrap items-center gap-3">
+            {/* ── Usuario conectado ── */}
+            {perfil && (
+              <div className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.07] px-4 py-3">
+                <UserCircle className="h-5 w-5 text-blue-300" />
+                <span className="text-sm font-semibold text-blue-100">
+                  {perfil.nombre_completo}
+                </span>
+              </div>
+            )}
+
+            <button
+              onClick={cargarDatos}
+              className="inline-flex items-center gap-2 rounded-xl bg-red-600 px-5 py-3 font-semibold hover:bg-red-700"
+            >
+              <RefreshCw className={`h-5 w-5 ${loading ? "animate-spin" : ""}`} />
+              {loading ? "Actualizando..." : "Actualizar"}
+            </button>
+          </div>
         </div>
 
         {/* ── Título ── */}
@@ -301,7 +330,6 @@ export default function AdminWebPage() {
               placeholder="Buscar por correo..."
               className="rounded-xl border border-white/10 bg-black/25 px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-blue-300"
             />
-            {/* FIX 4: bg-black/80 en lugar de bg-black/130 */}
             <select
               value={estadoFiltro}
               onChange={(e) => { setEstadoFiltro(e.target.value); setPage(1); }}
@@ -335,8 +363,6 @@ export default function AdminWebPage() {
             Chatbot IA
           </TabButton>
         </div>
-
-        {/* ── FIX 3: sin filtrarLeads en cliente, Supabase ya filtró ── */}
 
         {tab === "cotizaciones" && (
           <div className="grid gap-5">
@@ -560,7 +586,6 @@ function EstadoSelect({ value, onChange }: { value: string; onChange: (value: st
   return (
     <div className="mb-5">
       <label className="mb-2 block text-sm font-semibold text-blue-200">Estado de gestión</label>
-      {/* FIX 4: bg-black/80 en lugar de bg-black/130 */}
       <select
         value={value || "nuevo"}
         onChange={(e) => onChange(e.target.value)}

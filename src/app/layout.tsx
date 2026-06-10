@@ -12,8 +12,10 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+  ),
   title: "Grupo Patagonia | Seguridad Privada Inteligente en Chile",
   description: "Seguridad privada para empresas en Chile. Guardias profesionales, cámaras inteligentes, control de acceso y monitoreo 24/7. Más de 20 años protegiendo lo más importante.",
   keywords: ["seguridad privada", "guardias de seguridad", "cámaras de vigilancia", "control de acceso", "monitoreo 24 horas", "seguridad empresarial", "Chile"],
@@ -41,33 +43,34 @@ export default function RootLayout({
       lang="es"
       data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-      >
-      <body className="min-h-full flex flex-col">{children}</body>
+    >
+      <body className="min-h-full flex flex-col">
+        {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              "name": "Grupo-Patagonia",
+              "url": "https://grupo-patagonia.com/",
+              "logo": "https://grupo-patagonia.com/logo.png",
+              "description": "Empresa de seguridad privada con más de 20 años de experiencia en Chile",
+              "address": {
+                "@type": "PostalAddress",
+                "addressRegion": "Santiago",
+                "addressCountry": "CL"
+              },
+              "contactPoint": {
+                "@type": "ContactPoint",
+                "telephone": "+56-9-98425356",
+                "contactType": "customer service"
+              },
+              "areaServed": "Chile"
+            })
+          }}
+        />
+      </body>
     </html>
   );
 }
-
-<script
-  type="application/ld+json"
-  dangerouslySetInnerHTML={{
-    __html: JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Grupo-Patagonia",
-      "url": "https://grupo-patagonia.com/",
-      "logo": "https://grupo-patagonia.com/logo.png",
-      "description": "Empresa de seguridad privada con más de 20 años de experiencia en Chile",
-      "address": {
-        "@type": "Direccion Postal",
-        "addressRegion": "Santiago",
-        "addressCountry": "CL"
-      },
-      "contactPoint": {
-        "@type": "Punto de Contacto",
-        "telephone": "+56-9-98425356",
-        "contactType": "customer service"
-      },
-      "areaServed": "Chile"
-    })
-  }}
-/>
