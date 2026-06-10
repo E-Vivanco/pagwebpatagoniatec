@@ -54,16 +54,16 @@ export default function RootLayout({
       "@context": "https://schema.org",
       "@type": "Organization",
       "name": "Grupo-Patagonia",
-      "url": "https://pagwebpatagoniatec.vercel.app/",
-      "logo": "https://pagwebpatagoniatec.vercel.app/logo.png",
+      "url": "https://grupo-patagonia.com/",
+      "logo": "https://grupo-patagonia.com/logo.png",
       "description": "Empresa de seguridad privada con más de 20 años de experiencia en Chile",
       "address": {
-        "@type": "PostalAddress",
+        "@type": "Direccion Postal",
         "addressRegion": "Santiago",
         "addressCountry": "CL"
       },
       "contactPoint": {
-        "@type": "ContactPoint",
+        "@type": "Punto de Contacto",
         "telephone": "+56-9-98425356",
         "contactType": "customer service"
       },
