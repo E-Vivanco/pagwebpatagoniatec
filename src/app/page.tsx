@@ -21,12 +21,12 @@ import { supabase } from "@/lib/SupabaseClient";
 import { LogIn, LogOut, LayoutDashboard } from "lucide-react";
 
 const heroImages = [
-  "/hero/imagen_0.jpg",
+  "/hero/imagen_9_.jpg",
   "/hero/imagen_1.jpg",
   "/hero/imagen_3.jpg",
-  "/hero/imagen_6.jpg",
+  "/hero/imagen_10_.jpg",
   "/hero/imagen_4.jpg",
-  "/hero/imagen_5.jpg"
+  "/hero/imagen_0.jpg"
   
 ];
 const services = [
@@ -98,7 +98,7 @@ export default function HomePage() {
     "
     style={{
       backgroundImage: `url('${image}')`,
-      backgroundSize: "150",
+      backgroundSize: "65%",
       backgroundPosition: "center top",
       backgroundRepeat: "no-repeat",
       animationDelay: `${index * 5}s`,
